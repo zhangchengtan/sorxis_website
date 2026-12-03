@@ -1,0 +1,22 @@
+[Unit]
+Description=析源智数官网预约表单接收服务
+After=network.target
+
+[Service]
+User=sorxis-leads
+Group=sorxis-leads
+Environment=LEADS_DB=/var/lib/sorxis-leads/leads.db
+Environment=LEADS_PORT=8091
+# 想把新预约推到企业微信群：在这个文件里写 WECOM_WEBHOOK=群机器人地址，然后重启服务
+EnvironmentFile=-/etc/sorxis-leads.env
+ExecStart=/usr/bin/python3 /opt/sorxis-leads/app.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sorxis-leads
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

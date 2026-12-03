@@ -1,0 +1,16 @@
+# 发布包（tools/deploy/pack.py 生成）
+tools/deploy/out/
+
+# 字体原文件（约 11MB，subset.py 会自动下载）和生成子集用的字表
+tools/website-font/*.otf
+tools/website-font/chars.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# 本地环境和密钥，一律不提交
+.env
+*.env
+*.pem
+*.key
