@@ -594,19 +594,19 @@
       <p class="contact__mail">也可以直接写信：<a href="mailto:xy@sorxis.com">xy@sorxis.com</a></p>
     </div>
 
-    <form class="form" id="leadForm" data-endpoint="/api/lead" novalidate>
+    <form class="form" id="leadForm" data-kind="application" novalidate>
       <div class="field">
         <label for="fName">怎么称呼你</label>
-        <input id="fName" name="name" type="text" autocomplete="name" required>
+        <input id="fName" name="contact" type="text" autocomplete="name" maxlength="20" required>
       </div>
       <div class="field">
         <label for="fPhone">手机号</label>
-        <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" pattern="1[3-9][0-9]{9}" required aria-describedby="fPhoneErr">
+        <input id="fPhone" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" pattern="1[3-9][0-9]{9}" required aria-describedby="fPhoneErr">
         <p class="field__err" id="fPhoneErr" hidden>请填 11 位手机号，方便我们回电。</p>
       </div>
       <div class="field">
         <label for="fCompany">公司名称</label>
-        <input id="fCompany" name="company" type="text" autocomplete="organization">
+        <input id="fCompany" name="company" type="text" autocomplete="organization" maxlength="60" required>
       </div>
       <div class="field">
         <label for="fTopic">最想先解决哪件事</label>
@@ -621,15 +621,15 @@
       </div>
       <div class="field field--wide">
         <label for="fNote">还想说的（可以不写）</label>
-        <textarea id="fNote" name="note" rows="3"></textarea>
+        <textarea id="fNote" name="note" rows="3" maxlength="400"></textarea>
       </div>
       <div class="hp" aria-hidden="true">
         <label for="fWebsite">网址（请留空）</label>
         <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
-      <p class="form__consent">提交即表示你同意我们用这些信息联系你。信息只用于这次咨询，不会提供给第三方。</p>
+      <p class="form__consent">提交即表示你同意我们用这些信息联系你、为你的公司开通 CorpBuddy 试用。信息只用于这次申请，不会提供给第三方。</p>
       <div class="form__foot">
-        <button class="btn btn--amber" type="submit">提交预约</button>
+        <button class="btn btn--amber" type="submit">申请试用</button>
         <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
       </div>
     </form>
@@ -676,6 +676,7 @@
   </div>
 </footer>
 
+<script src="../assets/js/config.js" defer></script>
 <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

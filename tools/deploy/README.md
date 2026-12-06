@@ -30,7 +30,13 @@ python tools/deploy/publish.py
 
 ## 预约表单
 
-官网两页的「提交预约」都发到 `https://sorxis.com/api/lead`，由服务器上的接收服务存进 SQLite。
+首页的「提交预约」发到 `https://sorxis.com/api/lead`，由服务器上的接收服务存进 SQLite。
+
+CorpBuddy 页（`/corpbuddy/`）的「申请试用」直接交到 CorpBuddy 的开通申请：`POST https://<系统后台域名>/api/v1/platform/applications`（字段 `company`、`contact`、`mobile`、`note`，隐藏字段 `website`），在 CorpBuddy 系统后台的「开通申请」里查看、通过即开通。
+
+- **地址在哪改**：`assets/js/config.js` 的 `trialApplications`，现在是 `https://console.buddy.sorxis.com/api/v1/platform/applications`。只能是系统后台的域名（CorpBuddy 部署的 `CORPBUDDY_CONSOLE_DOMAIN`），主域名上的 `/api/v1/platform/` 一律回 404；没配地址时表单不提交，提示改用微信或邮件。
+- **跨域**：CorpBuddy 部署的入口按 `CORPBUDDY_SITE_ORIGIN`（缺省 `https://sorxis.com`）给这个接口加跨域头；官网换域名时两边一起改。这个接口不受系统后台放行名单（`CORPBUDDY_CONSOLE_ALLOW_FROM`）限制。
+- **防刷**：表单里的隐藏字段 `website` 被填了就丢弃；同一 IP 每天的次数由系统后台「系统配置」里的申请上限管。
 
 | 项 | 位置 |
 |---|---|

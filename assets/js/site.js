@@ -65,14 +65,20 @@
     });
   });
 
-  // 预约表单。没有配置提交地址时，不假装提交成功，告诉对方怎么联系
+  // 预约表单。没有配置提交地址时，不假装提交成功，告诉对方怎么联系。
+  // data-kind="application" 的是 CorpBuddy 的试用申请：交到系统后台域名下的开通申请，地址取 config.js 的 trialApplications；
+  // 公司名称必填，选的那件事并进需求说明
   var form = document.getElementById('leadForm');
   if (form) {
     var phone = document.getElementById('fPhone');
     var phoneErr = document.getElementById('fPhoneErr');
     var name = document.getElementById('fName');
+    var company = document.getElementById('fCompany');
     var msg = document.getElementById('formMsg');
-    var endpoint = form.getAttribute('data-endpoint') || '';
+    var application = form.getAttribute('data-kind') === 'application';
+    var config = window.SORXIS_CONFIG || {};
+    var endpoint = (application ? config.trialApplications : form.getAttribute('data-endpoint')) || '';
+    var submitText = form.querySelector('button[type="submit"]').textContent;
 
     phone.addEventListener('input', function () {
       if (phone.classList.contains('is-bad') && phone.validity.valid) {
@@ -95,9 +101,19 @@
         phone.focus();
         return;
       }
+      if (company.required && !company.value.trim()) {
+        msg.textContent = '请填一下公司名称。';
+        company.focus();
+        return;
+      }
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
-      data.page = location.pathname;
+      if (application) {
+        data.note = [data.topic, data.note].filter(function (v) { return v && v.trim(); }).join('；');
+        delete data.topic;
+      } else {
+        data.page = location.pathname;
+      }
 
       var fallback = '也可以扫这一栏里的微信客服二维码直接咨询，或写信到 <a href="mailto:xy@sorxis.com">xy@sorxis.com</a>。';
       if (!endpoint) {
@@ -114,7 +130,7 @@
       }).then(function (r) {
         if (r.ok) {
           form.reset();
-          msg.textContent = '已提交预约，我们 1 个工作日内联系你。';
+          msg.textContent = application ? '已提交申请，我们 1 个工作日内联系你开通试用。' : '已提交预约，我们 1 个工作日内联系你。';
           return;
         }
         if (r.status === 429 || r.status === 503) {
@@ -122,7 +138,8 @@
           return;
         }
         return r.json().then(function (j) {
-          msg.textContent = (j && j.message) || '没有提交上去，请稍后再试。';
+          var detail = j && (j.detail || j);
+          msg.textContent = (detail && detail.message) || '没有提交上去，请稍后再试。';
         }, function () {
           throw new Error(String(r.status));
         });
@@ -130,7 +147,7 @@
         msg.innerHTML = '没有提交上去，请检查网络后再试。' + fallback;
       }).finally(function () {
         btn.disabled = false;
-        btn.textContent = '提交预约';
+        btn.textContent = submitText;
       });
     });
   }
